@@ -75,7 +75,7 @@ cp SKILL.md ~/.claude/skills/zotero-notebooklm/SKILL.md
 Or as a one-liner / Tek komutla:
 
 ```bash
-mkdir -p ~/.claude/skills/zotero-notebooklm && curl -sL https://raw.githubusercontent.com/orhondagtekin/zotero-notebooklm-skill/main/SKILL.md -o ~/.claude/skills/zotero-notebooklm/SKILL.md
+mkdir -p ~/.claude/skills/zotero-notebooklm && curl -sL https://raw.githubusercontent.com/orhoncan/zotero-notebooklm-skill/main/SKILL.md -o ~/.claude/skills/zotero-notebooklm/SKILL.md
 ```
 
 The skill appears immediately in Claude Code — no restart needed.
