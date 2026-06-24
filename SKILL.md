@@ -1,6 +1,6 @@
 ---
 name: zotero-notebooklm
-description: Zotero koleksiyonları ile NotebookLM defterleri arasında iki yönlü senkronizasyon — defter oluştur, kaynak yükle, podcast/slayt/harita üret, deep research ile genişlet
+description: "Zotero koleksiyonları ile Google NotebookLM defterleri arasında iki yönlü senkronizasyon sağlar. Koleksiyondan defter oluşturur, makaleleri ve anotasyonları kaynak olarak yükler, podcast/slayt/video/infografik/literatür haritası üretir, deep research ile bulduğu yeni kaynakları Zotero'ya geri ekler. Kullanıcı bir Zotero koleksiyonundan NotebookLM defteri, podcast, sunum ya da literatür haritası üretmek veya bir referans kütüphanesini deep research ile genişletmek istediğinde, adını açıkça anmasa bile bu skill'i kullan. Tetikleyiciler: Zotero, NotebookLM, koleksiyon, defter, podcast, audio overview, literatür haritası, deep research."
 ---
 
 Zotero koleksiyonlarını NotebookLM defterlerine senkronize ediyorsun. Kaynakları yükle, çıktılar üret, isteğe bağlı olarak deep research ile genişlet.
@@ -48,11 +48,18 @@ Her iki MCP de hazırsa devam et.
 
 ## Adım 3 — Kaynak Yükleme
 
-Her makale için sırayla:
+**Önce mevcut kaynakları kontrol et (tekrar-çalıştırma güvenliği):**
+`mcp__notebooklm-mcp__notebook_get(notebook_id="{nb_id}")` ile defterdeki mevcut kaynakların başlıklarını al. Aynı koleksiyonu ikinci kez çalıştırmak duplicate kaynak yaratır; başlığı zaten defterde olan makaleleri **atla** ve raporda "zaten yüklü" diye not et. Anotasyon/Readwise kaynakları için de aynı başlık eşleştirmesini uygula.
 
-1. `mcp__zotero-mcp__zotero_get_item_fulltext` ile tam metni al.
+Her (yüklenmemiş) makale için sırayla:
 
-2. **NotebookLM'e metin kaynağı olarak ekle:**
+1. **PDF'i tercih et — tam metni context'ten geçirme.**
+   `mcp__zotero-mcp__zotero_get_item_children(item_key="{makale_key}")` ile ekleri al. Yerel yolu olan bir PDF eki varsa, dosyayı doğrudan yükle:
+   `mcp__notebooklm-mcp__source_add(notebook_id="{nb_id}", source_type="file", file_path="{pdf_yolu}", title="{makale_başlığı}")`
+   Neden: PDF'i dosya olarak yüklemek tam metni Claude'un context'ine çekmediği için çok daha az token harcar ve makalenin yapısını (şekiller, atıflar, başlıklar) korur; NotebookLM PDF'i native işler.
+
+2. **Yalnızca PDF eki yoksa** fallback olarak tam metni kullan:
+   `mcp__zotero-mcp__zotero_get_item_fulltext` ile metni al, sonra
    `mcp__notebooklm-mcp__source_add(notebook_id="{nb_id}", source_type="text", text="{fulltext}", title="{makale_başlığı}")`
 
 3. `mcp__zotero-mcp__zotero_get_annotations` ile anotasyonları kontrol et. Varsa:
@@ -97,7 +104,8 @@ Kullanıcıya seçenekleri sun (birden fazla seçilebilir):
 | `yok` | Çıktı yok, defter hazır | — |
 
 ### podcast / slayt / video / infografik
-- `mcp__notebooklm-mcp__studio_create(notebook_id="{nb_id}", artifact_type="{tip}", confirm=true)` ile oluştur.
+- **Önce onay al.** Bu üretimler pahalı ve geri alınamaz (NotebookLM'de kota harcar); `confirm=true` vermeden önce kullanıcıya "{tip} oluşturulsun mu?" diye sor. Kullanıcı zaten açıkça istediyse (ör. baştan "podcast üret" dediyse) tekrar sorma.
+- Onay sonrası `mcp__notebooklm-mcp__studio_create(notebook_id="{nb_id}", artifact_type="{tip}", confirm=true)` ile oluştur.
 - `mcp__notebooklm-mcp__studio_status(notebook_id="{nb_id}")` ile durumu kontrol et.
 - Hazır olunca `mcp__notebooklm-mcp__download_artifact(notebook_id="{nb_id}", artifact_type="{tip}")` ile indir.
 - Uzun sürerse: "Oluşturuluyor, 3-5 dk sürebilir. Kontrol edeyim mi?"
@@ -150,8 +158,10 @@ Zotero <-> NotebookLM Raporu
 Koleksiyon: {koleksiyon_adı}
 Defter: {defter_adı} (ID: {nb_id})
 Yüklenen kaynaklar: {N}/{total}
-  - Metin olarak: {n1}
-  - Anotasyon kaynağı: {n2}
+  - PDF (dosya) olarak: {n_pdf}
+  - Metin olarak (fallback): {n_text}
+  - Anotasyon kaynağı: {n_annot}
+  - Zaten yüklüydü, atlandı: {n_skip}
 Readwise: {eklendi / kullanılmadı}
 Oluşturulan çıktılar: {liste}
 Deep Research - yeni kaynaklar: {N} {liste}
