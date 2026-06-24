@@ -1,12 +1,12 @@
 # Zotero ↔ NotebookLM Skill for Claude Code
 
-Bidirectional sync between your Zotero library and Google NotebookLM — powered by Claude Code and MCP.
+Bidirectional sync between your Zotero library and Google NotebookLM, powered by Claude Code and MCP.
 
 ## What It Does
 
-- **Zotero → NotebookLM:** Select a Zotero collection, create a NotebookLM notebook, and upload all papers as sources — with annotations as separate sources.
+- **Zotero → NotebookLM:** Select a Zotero collection, create a NotebookLM notebook, and upload all papers as sources, with annotations added as separate sources.
 - **NotebookLM → Zotero:** Use deep research to discover new papers, then add them to both NotebookLM and Zotero simultaneously.
-- **Generate outputs:** Podcasts, slides, videos, infographics, literature maps, comparative summaries — all from your Zotero collection.
+- **Generate outputs:** Podcasts, slides, videos, infographics, literature maps, comparative summaries, all from your Zotero collection.
 - **Optional Readwise integration:** Pull your highlights into the notebook for richer context.
 
 ## Prerequisites
@@ -65,7 +65,7 @@ Or as a one-liner:
 mkdir -p ~/.claude/skills/zotero-notebooklm && curl -sL https://raw.githubusercontent.com/orhoncan/zotero-notebooklm-skill/main/SKILL.md -o ~/.claude/skills/zotero-notebooklm/SKILL.md
 ```
 
-The skill appears immediately in Claude Code — no restart needed.
+The skill appears immediately in Claude Code, with no restart needed.
 
 ## Usage
 
@@ -157,8 +157,8 @@ Running gap analysis...
 Missing perspectives: central bank regulation approaches, market microstructure
 Deep research started (fast mode)...
 Sources found:
-1. ECB Crypto-Assets Report — DOI: ... — Regulation perspective
-2. BIS Stablecoin Paper — DOI: ... — Financial stability
+1. ECB Crypto-Assets Report - DOI: ... - Regulation perspective
+2. BIS Stablecoin Paper - DOI: ... - Financial stability
 Which ones to add? (number or "all")
 ```
 
@@ -177,21 +177,21 @@ Uploading to NotebookLM... 2/2 complete
 
 The skill orchestrates two MCP servers:
 
-- **[54yyyu/zotero-mcp](https://github.com/54yyyu/zotero-mcp)** — Read/write access to your Zotero library (collections, items, annotations, fulltext, add by DOI/URL)
-- **[jacob-bd/notebooklm-mcp-cli](https://github.com/jacob-bd/notebooklm-mcp-cli)** — Full NotebookLM control (create notebooks, add sources, generate audio/video/slides, research, query)
+- **[54yyyu/zotero-mcp](https://github.com/54yyyu/zotero-mcp)**: Read/write access to your Zotero library (collections, items, annotations, fulltext, add by DOI/URL)
+- **[jacob-bd/notebooklm-mcp-cli](https://github.com/jacob-bd/notebooklm-mcp-cli)**: Full NotebookLM control (create notebooks, add sources, generate audio/video/slides, research, query)
 
 Claude Code reads the SKILL.md and follows the pipeline steps, calling MCP tools as needed.
 
 ## Limitations
 
 - NotebookLM source limit: 50 per notebook (skill auto-creates a second notebook if exceeded)
-- NotebookLM auth sessions expire ~20 minutes — run `nlm login` if commands fail
+- NotebookLM auth sessions expire after ~20 minutes, so run `nlm login` if commands fail
 - Deep research in `deep` mode takes ~5 minutes and may timeout
 - Fulltext extraction depends on PDF availability in Zotero
 
 ## Related
 
-- [Claude Code](https://claude.ai/download) — The AI assistant that runs this skill
+- [Claude Code](https://claude.ai/download): The AI assistant that runs this skill
 
 ## License
 
@@ -201,13 +201,13 @@ MIT
 
 # Zotero ↔ NotebookLM Skill (Claude Code)
 
-Zotero kütüphaneniz ile Google NotebookLM arasında iki yönlü senkronizasyon — Claude Code ve MCP ile.
+Bu skill, Zotero kütüphaneniz ile Google NotebookLM arasında Claude Code ve MCP kullanarak iki yönlü senkronizasyon sağlar.
 
 ## Ne Yapar
 
-- **Zotero → NotebookLM:** Zotero koleksiyonu seç, NotebookLM defteri oluştur, tüm makaleleri kaynak olarak yükle — anotasyonlar ayrı kaynak olarak eklenir.
+- **Zotero → NotebookLM:** Zotero koleksiyonu seç, NotebookLM defteri oluştur, tüm makaleleri kaynak olarak yükle. Anotasyonlar ayrı kaynak olarak eklenir.
 - **NotebookLM → Zotero:** Deep research ile yeni makaleler bul, hem NotebookLM'e hem Zotero'ya aynı anda ekle.
-- **Çıktı üret:** Podcast, slayt, video, infografik, literatür haritası, karşılaştırmalı özet — hepsi Zotero koleksiyonundan.
+- **Çıktı üret:** Zotero koleksiyonundan podcast, slayt, video, infografik, literatür haritası ve karşılaştırmalı özet üretir.
 - **Opsiyonel Readwise entegrasyonu:** Highlight'larınızı deftere çekerek daha zengin bağlam sağlayın.
 
 ## Ön Koşullar
@@ -266,7 +266,7 @@ Veya tek komutla:
 mkdir -p ~/.claude/skills/zotero-notebooklm && curl -sL https://raw.githubusercontent.com/orhoncan/zotero-notebooklm-skill/main/SKILL.md -o ~/.claude/skills/zotero-notebooklm/SKILL.md
 ```
 
-Skill, Claude Code'da hemen görünür — yeniden başlatma gerekmez.
+Skill, Claude Code'da hemen görünür, yeniden başlatma gerekmez.
 
 ## Kullanım
 
@@ -337,8 +337,8 @@ Boşluk analizi yapılıyor...
 Eksik perspektifler: merkez bankası regülasyon yaklaşımları, piyasa mikroyapısı
 Deep research başlatıldı (fast mode)...
 Bulunan kaynaklar:
-1. ECB Crypto-Assets Report — DOI: ... — Regülasyon perspektifi
-2. BIS Stablecoin Paper — DOI: ... — Finansal stabilite
+1. ECB Crypto-Assets Report - DOI: ... - Regülasyon perspektifi
+2. BIS Stablecoin Paper - DOI: ... - Finansal stabilite
 Hangilerini eklemek istersin? (numara veya "hepsini")
 ```
 
@@ -357,14 +357,14 @@ NotebookLM'e yükleniyor... 2/2 tamamlandı
 
 Skill iki MCP sunucusunu yönetir:
 
-- **[54yyyu/zotero-mcp](https://github.com/54yyyu/zotero-mcp)** — Zotero kütüphanesine okuma/yazma erişimi (koleksiyonlar, makaleler, anotasyonlar, tam metin, DOI/URL ile ekleme)
-- **[jacob-bd/notebooklm-mcp-cli](https://github.com/jacob-bd/notebooklm-mcp-cli)** — Tam NotebookLM kontrolü (defter oluştur, kaynak ekle, ses/video/slayt üret, araştır, sorgula)
+- **[54yyyu/zotero-mcp](https://github.com/54yyyu/zotero-mcp)**: Zotero kütüphanesine okuma/yazma erişimi (koleksiyonlar, makaleler, anotasyonlar, tam metin, DOI/URL ile ekleme)
+- **[jacob-bd/notebooklm-mcp-cli](https://github.com/jacob-bd/notebooklm-mcp-cli)**: Tam NotebookLM kontrolü (defter oluştur, kaynak ekle, ses/video/slayt üret, araştır, sorgula)
 
 Claude Code, SKILL.md dosyasını okur ve pipeline adımlarını izleyerek gerektiğinde MCP araçlarını çağırır.
 
 ## Bilinen Kısıtlar
 
 - NotebookLM kaynak limiti: defter başına 50 (aşılırsa otomatik ikinci defter oluşturulur)
-- NotebookLM oturumları ~20 dakikada sona erer — komutlar başarısız olursa `nlm login` çalıştırın
+- NotebookLM oturumları ~20 dakikada sona erer, komutlar başarısız olursa `nlm login` çalıştırın
 - Deep research `deep` modunda ~5 dakika sürer ve zaman aşımına uğrayabilir
 - Tam metin çıkarma, Zotero'da PDF bulunmasına bağlıdır
