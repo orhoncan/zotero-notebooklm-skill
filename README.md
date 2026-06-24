@@ -90,25 +90,25 @@ Create a NotebookLM notebook from my Zotero "EconAgent" collection
 
 ### Interactive Commands
 
-Use these during or after the pipeline:
+Use these during or after the pipeline. Commands work in both English and Turkish, and the skill replies in whatever language you write in.
 
 | Command | Action |
 |---------|--------|
-| `listele` | List Zotero collections |
-| `seç N` | Select collection #N |
-| `hepsini yükle` | Upload all papers without confirmation |
+| `list` / `listele` | List Zotero collections |
+| `select N` / `seç N` | Select collection #N |
+| `upload all` / `hepsini yükle` | Upload all papers without confirmation |
 | `podcast` | Generate Audio Overview |
-| `slayt` | Generate slide deck |
+| `slides` / `slayt` | Generate slide deck |
 | `video` | Generate video |
-| `infografik` | Generate infographic |
-| `harita` | Generate literature map |
-| `özet` | Generate comparative summary |
-| `sorgu "..."` | Ask a question to the notebook |
-| `genişlet` | Find new sources via deep research |
+| `infographic` / `infografik` | Generate infographic |
+| `map` / `harita` | Generate literature map |
+| `summary` / `özet` | Generate comparative summary |
+| `query "..."` / `sorgu "..."` | Ask a question to the notebook |
+| `expand` / `genişlet` | Find new sources via deep research |
 | `readwise` | Include Readwise highlights |
-| `durum` | Check output generation status |
-| `indir` | Download ready outputs |
-| `rapor` | Show progress report |
+| `status` / `durum` | Check output generation status |
+| `download` / `indir` | Download ready outputs |
+| `report` / `rapor` | Show progress report |
 
 ## Pipeline
 
@@ -291,25 +291,25 @@ Zotero'daki EconAgent koleksiyonuyla NotebookLM defteri oluştur
 
 ### İnteraktif Komutlar
 
-Pipeline sırasında veya sonrasında kullanılabilir:
+Pipeline sırasında veya sonrasında kullanılabilir. Komutlar hem Türkçe hem İngilizce çalışır ve skill, hangi dilde yazıyorsanız o dilde yanıt verir.
 
 | Komut | İşlev |
 |-------|-------|
-| `listele` | Zotero koleksiyonlarını göster |
-| `seç N` | N numaralı koleksiyonu seç |
-| `hepsini yükle` | Tüm makaleleri onay sormadan yükle |
+| `listele` / `list` | Zotero koleksiyonlarını göster |
+| `seç N` / `select N` | N numaralı koleksiyonu seç |
+| `hepsini yükle` / `upload all` | Tüm makaleleri onay sormadan yükle |
 | `podcast` | Audio Overview oluştur |
-| `slayt` | Slayt sunumu oluştur |
+| `slayt` / `slides` | Slayt sunumu oluştur |
 | `video` | Video oluştur |
-| `infografik` | İnfografik oluştur |
-| `harita` | Literatür haritası |
-| `özet` | Karşılaştırmalı özet |
-| `sorgu "..."` | Deftere soru sor |
-| `genişlet` | Deep research ile yeni kaynak bul |
+| `infografik` / `infographic` | İnfografik oluştur |
+| `harita` / `map` | Literatür haritası |
+| `özet` / `summary` | Karşılaştırmalı özet |
+| `sorgu "..."` / `query "..."` | Deftere soru sor |
+| `genişlet` / `expand` | Deep research ile yeni kaynak bul |
 | `readwise` | Readwise highlight'larını dahil et |
-| `durum` | Çıktıların durumunu kontrol et |
-| `indir` | Hazır çıktıları indir |
-| `rapor` | İlerleme raporu |
+| `durum` / `status` | Çıktıların durumunu kontrol et |
+| `indir` / `download` | Hazır çıktıları indir |
+| `rapor` / `report` | İlerleme raporu |
 
 ## Örnekler
 

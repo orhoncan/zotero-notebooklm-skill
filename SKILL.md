@@ -19,9 +19,11 @@ Her iki MCP de hazırsa devam et.
 
 **Mod tespiti:** Kullanıcı koleksiyon adı verdiyse hızlı mod, vermediyse interaktif mod.
 
+**Dil / Language:** Kullanıcı hangi dilde yazıyorsa tüm yanıtları, ilerleme mesajlarını ve raporu o dilde ver. Komutlar hem Türkçe hem İngilizce biçimde kabul edilir (ör. `genişlet` = `expand`, `seç` = `select`, `özet` = `summary`); aşağıdaki tablolarda her komutun iki biçimi de listelidir. Whatever language the user writes in, respond, report, and accept commands in that same language.
+
 ---
 
-## Adım 1 — Koleksiyon Seçimi
+## Adım 1 - Koleksiyon Seçimi
 
 ### Hızlı mod (koleksiyon adı verildi)
 - `mcp__zotero-mcp__zotero_search_collections` ile verilen adı ara.
@@ -37,23 +39,23 @@ Her iki MCP de hazırsa devam et.
 
 ---
 
-## Adım 2 — Defter Oluşturma
+## Adım 2 - Defter Oluşturma
 
 - `mcp__notebooklm-mcp__notebook_list` ile mevcut defterleri kontrol et.
 - Aynı isimde defter varsa sor: "'{name}' adında bir defter zaten var. Mevcut deftere ekle mi, yenisini oluştur mu?"
 - Yeni defter: `mcp__notebooklm-mcp__notebook_create(title="{koleksiyon_adı}")`
-- Dönen notebook_id'yi kaydet — sonraki adımlarda kullanılacak.
+- Dönen notebook_id'yi kaydet - sonraki adımlarda kullanılacak.
 
 ---
 
-## Adım 3 — Kaynak Yükleme
+## Adım 3 - Kaynak Yükleme
 
 **Önce mevcut kaynakları kontrol et (tekrar-çalıştırma güvenliği):**
 `mcp__notebooklm-mcp__notebook_get(notebook_id="{nb_id}")` ile defterdeki mevcut kaynakların başlıklarını al. Aynı koleksiyonu ikinci kez çalıştırmak duplicate kaynak yaratır; başlığı zaten defterde olan makaleleri **atla** ve raporda "zaten yüklü" diye not et. Anotasyon/Readwise kaynakları için de aynı başlık eşleştirmesini uygula.
 
 Her (yüklenmemiş) makale için sırayla:
 
-1. **PDF'i tercih et — tam metni context'ten geçirme.**
+1. **PDF'i tercih et - tam metni context'ten geçirme.**
    `mcp__zotero-mcp__zotero_get_item_children(item_key="{makale_key}")` ile ekleri al. Yerel yolu olan bir PDF eki varsa, dosyayı doğrudan yükle:
    `mcp__notebooklm-mcp__source_add(notebook_id="{nb_id}", source_type="file", file_path="{pdf_yolu}", title="{makale_başlığı}")`
    Neden: PDF'i dosya olarak yüklemek tam metni Claude'un context'ine çekmediği için çok daha az token harcar ve makalenin yapısını (şekiller, atıflar, başlıklar) korur; NotebookLM PDF'i native işler.
@@ -74,7 +76,7 @@ Her (yüklenmemiş) makale için sırayla:
 
 ---
 
-## Adım 4 — Readwise Entegrasyonu (opsiyonel)
+## Adım 4 - Readwise Entegrasyonu (opsiyonel)
 
 **Yalnızca kullanıcı açıkça istediğinde tetiklenir** ("Readwise highlight'larımı da ekle" veya `readwise` komutu).
 
@@ -86,22 +88,22 @@ Her (yüklenmemiş) makale için sırayla:
 
 ---
 
-## Adım 5 — Çıktı Seçimi (interaktif modda)
+## Adım 5 - Çıktı Seçimi (interaktif modda)
 
 Hızlı modda bu adımı atla.
 
 Kullanıcıya seçenekleri sun (birden fazla seçilebilir):
 
-| Komut | Çıktı | MCP Aracı |
-|-------|-------|-----------|
+| Komut / Command | Çıktı | MCP Aracı |
+|-----------------|-------|-----------|
 | `podcast` | Audio Overview | `mcp__notebooklm-mcp__studio_create(notebook_id, artifact_type="audio")` |
-| `slayt` | Slayt sunumu | `mcp__notebooklm-mcp__studio_create(notebook_id, artifact_type="slides")` |
+| `slayt` / `slides` | Slayt sunumu | `mcp__notebooklm-mcp__studio_create(notebook_id, artifact_type="slides")` |
 | `video` | Video | `mcp__notebooklm-mcp__studio_create(notebook_id, artifact_type="video")` |
-| `infografik` | İnfografik | `mcp__notebooklm-mcp__studio_create(notebook_id, artifact_type="infographic")` |
-| `harita` | Literatür haritası | `mcp__notebooklm-mcp__notebook_query` ile metin sorgusu |
-| `özet` | Karşılaştırmalı özet | `mcp__notebooklm-mcp__notebook_query` ile metin sorgusu |
-| `sorgu` | Serbest soru | `mcp__notebooklm-mcp__notebook_query` |
-| `yok` | Çıktı yok, defter hazır | — |
+| `infografik` / `infographic` | İnfografik | `mcp__notebooklm-mcp__studio_create(notebook_id, artifact_type="infographic")` |
+| `harita` / `map` | Literatür haritası | `mcp__notebooklm-mcp__notebook_query` ile metin sorgusu |
+| `özet` / `summary` | Karşılaştırmalı özet | `mcp__notebooklm-mcp__notebook_query` ile metin sorgusu |
+| `sorgu` / `query` | Serbest soru | `mcp__notebooklm-mcp__notebook_query` |
+| `yok` / `none` | Çıktı yok, defter hazır | - |
 
 ### podcast / slayt / video / infografik
 - **Önce onay al.** Bu üretimler pahalı ve geri alınamaz (NotebookLM'de kota harcar); `confirm=true` vermeden önce kullanıcıya "{tip} oluşturulsun mu?" diye sor. Kullanıcı zaten açıkça istediyse (ör. baştan "podcast üret" dediyse) tekrar sorma.
@@ -121,9 +123,9 @@ Kullanıcının sorusunu doğrudan `mcp__notebooklm-mcp__notebook_query(notebook
 
 ---
 
-## Adım 6 — Deep Research ile Genişletme (opsiyonel)
+## Adım 6 - Deep Research ile Genişletme (opsiyonel)
 
-**Tetikleyici:** Kullanıcı "genişlet" veya "ilgili kaynak bul" dediğinde.
+**Tetikleyici:** Kullanıcı "genişlet" / "expand" veya "ilgili kaynak bul" / "find related sources" dediğinde.
 
 1. **Boşluk analizi:**
    `mcp__notebooklm-mcp__notebook_query(notebook_id="{nb_id}", question="Bu defterdeki kaynaklarda ele alınmayan ama konuyla doğrudan ilişkili hangi perspektifler, metodolojiler veya alt konular eksik?")`
@@ -149,7 +151,7 @@ Kullanıcının sorusunu doğrudan `mcp__notebooklm-mcp__notebook_query(notebook
 
 ---
 
-## Adım 7 — Rapor
+## Adım 7 - Rapor
 
 Pipeline tamamlandığında aşağıdaki formatı göster:
 
@@ -174,22 +176,22 @@ Atlanan/hata: {liste veya "Yok"}
 
 Pipeline sırasında veya sonrasında kullanıcı bu komutları verebilir:
 
-| Komut | İşlev |
-|-------|-------|
-| `listele` | Zotero koleksiyonlarını göster |
-| `seç N` | N numaralı koleksiyonu seç |
-| `hepsini yükle` | Tüm makaleleri onay sormadan yükle |
+| Komut / Command | İşlev |
+|-----------------|-------|
+| `listele` / `list` | Zotero koleksiyonlarını göster |
+| `seç N` / `select N` | N numaralı koleksiyonu seç |
+| `hepsini yükle` / `upload all` | Tüm makaleleri onay sormadan yükle |
 | `podcast` | Audio Overview oluştur |
-| `slayt` | Slayt sunumu oluştur |
+| `slayt` / `slides` | Slayt sunumu oluştur |
 | `video` | Video oluştur |
-| `infografik` | İnfografik oluştur |
-| `harita` | Literatür haritası |
-| `özet` | Karşılaştırmalı özet |
-| `sorgu "..."` | Deftere soru sor |
-| `genişlet` | Deep research ile yeni kaynak bul |
+| `infografik` / `infographic` | İnfografik oluştur |
+| `harita` / `map` | Literatür haritası |
+| `özet` / `summary` | Karşılaştırmalı özet |
+| `sorgu "..."` / `query "..."` | Deftere soru sor |
+| `genişlet` / `expand` | Deep research ile yeni kaynak bul |
 | `readwise` | Readwise highlight'larını dahil et |
-| `durum` | Çıktıların oluşturma durumunu kontrol et (`studio_status`) |
-| `indir` | Hazır çıktıları indir (`download_artifact`) |
-| `dur` | Mevcut adımı durdur |
-| `atla` | Mevcut adımı geç |
-| `rapor` | Şu ana kadar yapılanların özetini ver |
+| `durum` / `status` | Çıktıların oluşturma durumunu kontrol et (`studio_status`) |
+| `indir` / `download` | Hazır çıktıları indir (`download_artifact`) |
+| `dur` / `stop` | Mevcut adımı durdur |
+| `atla` / `skip` | Mevcut adımı geç |
+| `rapor` / `report` | Şu ana kadar yapılanların özetini ver |
